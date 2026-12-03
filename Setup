@@ -1,0 +1,18 @@
+#Enviorment
+python -m venv .venv
+source .venv/bin/activate
+.venv\Scripts\Activate.ps1
+
+
+pip install --upgrade pip
+
+pip install --no-cache-dir -r requirements.txt
+python -B simulate_sync.py (or PYTHONDONTWRITEBYTECODE=1) — prevents __pycache__ .pyc clutter when reviewers run the script inside an archive or paper supplement.
+python -W error
+
+--scale (float, default 1e-9): Time/magnitude scale factor ($10^{-n}$).
+--base-h (float, default 1.470): Constant per-frame evaluated Hamiltonian baseline (in units of scale rad/frame), corresponding to the simplified constant-baseline runs without $n^2$ scaling.
+--target-frame (int, default 10): Target evaluation frame (e.g., Frame 10 at 0.000000010 s); consecutive summation runs up to target_frame - 1.
+--target-state (float, default -10.0): Reference relative alignment value (in units of scale) at the target frame used to compute Error Gap and Error %.--sign (+1 or -1, default -1): Directional trajectory sign applied to the cumulative sum before evaluating $\sin(\text{Sum})$.
+--intervals (list of float): The list of valid test interval end-frames (such as 4.321, 6.321, 3.121, 2.891, 3.11111111234, 2.11111111234, and 1.00000000001), excluding earlier exploratory/corrupted runs.
+--csv-out (optional path): Exports the table to CSV so reviewers can inspect full precision without console truncation.
