@@ -1,0 +1,8 @@
+[project]
+name = "hamiltonian-sync-replication"
+version = "0.1.0"
+description = "Reproducible verification of continuous Hamiltonian summation and 10^-n * p convergence tests"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0.0,<4.0.0",
+]
